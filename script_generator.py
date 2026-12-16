@@ -1,5 +1,8 @@
 import json
 from brand_loader import load_brand, validate_brand
+from dotenv import load_dotenv
+from anthropic import Anthropic
+import os
 
 def build_script_prompt(brand):
     brand_json = json.dumps(brand, indent=2)
@@ -18,7 +21,33 @@ def build_script_prompt(brand):
 
     return prompt
 
+def generate_scripts(brand):
+    validate_brand(brand)
+    prompt = build_script_prompt(brand)
+
+    load_dotenv()
+
+    client = Anthropic(
+        api_key = os.getenv("ANTHROPIC_API_KEY")
+    )
+
+    message = client.messages.create(
+        max_tokens =3000,
+        messages=[
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ],
+        model="claude-opus-5-5",
+    )
+    text = ""
+    for block in message.content:
+        if block.type == "text":
+            text += " "  + block.text
+    return text
+
 if __name__ == "__main__":
     brand = load_brand("data/gardia.json")
-    validate_brand(brand)
-    print(build_script_prompt(brand))
+    print(generate_scripts(brand))
+    
