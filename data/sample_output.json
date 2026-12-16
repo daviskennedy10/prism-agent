@@ -1,0 +1,71 @@
+{
+    "scripts":[
+    {
+        "id": "script_001",
+        "title": "Night Reader",
+        "duration_seconds": 30,
+        "scenes": [
+            {
+            "start_time": 0,
+            "end_time": 3,
+            "beat": "positioning",
+            "visual": "A student studying late at night",
+            "audio": "Mosquito buzzing"
+            },
+            {
+            "start_time": 3,
+            "end_time": 6,
+            "beat": "positioning",
+            "visual": "A student studying late at night",
+            "audio": "Mosquito buzzing"
+            }
+
+        ]
+    },
+    {
+        "id": "script_002",
+        "title": "Market Till Night",
+        "duration_seconds": 30,
+        "scenes": [
+            {
+            "start_time": 0,
+            "end_time": 3,
+            "beat": "positioning",
+            "visual": "A student studying late at night",
+            "audio": "Mosquito buzzing"
+            },
+            {
+            "start_time": 3,
+            "end_time": 6,
+            "beat": "positioning",
+            "visual": "A student studying late at night",
+            "audio": "Mosquito buzzing"
+            }
+
+        ]
+    },
+    {
+        "id": "script_003",
+        "title": "One Sachet, Whole Family",
+        "duration_seconds": 30,
+        "scenes": [
+            {
+            "start_time": 0,
+            "end_time": 3,
+            "beat": "positioning",
+            "visual": "A student studying late at night",
+            "audio": "Mosquito buzzing"
+            },
+            {
+            "start_time": 3,
+            "end_time": 6,
+            "beat": "positioning",
+            "visual": "A student studying late at night",
+            "audio": "Mosquito buzzing"
+            }
+
+        ]
+    }
+
+]
+}

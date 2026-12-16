@@ -32,7 +32,7 @@ def generate_scripts(brand):
     )
 
     message = client.messages.create(
-        max_tokens =3000,
+        max_tokens =5000,
         messages=[
             {
                 "role": "user",
@@ -41,6 +41,13 @@ def generate_scripts(brand):
         ],
         model="claude-opus-5-5",
     )
+
+    print("Stop reason:", message.stop_reason)
+    print("Output tokens:", message.usage.output_tokens)
+
+    if message.stop_reason == "max_tokens":
+        raise RunTimeError("max tokens reached and message truncated")
+
     text = ""
     for block in message.content:
         if block.type == "text":
