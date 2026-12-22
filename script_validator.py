@@ -39,6 +39,8 @@ def validate_scripts(data):
         for scene in script["scenes"]:
             validate_scene(scene)
         
+        validate_scene_timing(script["scenes"], script["duration_seconds"])
+        
         if script["id"].strip() in seen_ids:
             raise ValueError(f"duplicate script id detected {script_id}")
         seen_ids.add(script["id"].strip())
@@ -94,6 +96,18 @@ def validate_scene(scene):
     if scene["audio"].strip() == "":
         raise ValueError("audio cannot be empty")
     return True
+
+def validate_scene_timing(scenes, duration_seconds):
+    prev = 0
+    for element in scenes:
+        if prev != element["start_time"]:
+            raise ValueError("there is a gap in time")
+        prev = element["end_time"]
+    
+    if prev != duration_seconds:
+        raise ValueError("sscene is not up to required duration")
+    return True
+
         
 
 
