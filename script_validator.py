@@ -32,6 +32,13 @@ def validate_scripts(data):
         if "scenes" not in script:
             raise ValueError(f"scenes not in {script}")
         
+        if not isinstance(script["scenes"], list):
+            raise TypeError(f"scene belonging to {script_id} is not a list")
+        if len(script["scenes"]) == 0:
+            raise ValueError(f"scene belongin to {script_id} is empty")
+        for scene in script["scenes"]:
+            validate_scene(scene)
+        
         if script["id"].strip() in seen_ids:
             raise ValueError(f"duplicate script id detected {script_id}")
         seen_ids.add(script["id"].strip())
@@ -57,7 +64,7 @@ def validate_scene(scene):
     if "end_time" not in scene:
         raise ValueError(f"end_time is not in {scene}")
     if "beat" not in scene:
-        raise ValueError(f"beat is not in {scene}")
+        raise ValueError(f"beat is not in scene{scene}")
     if "visual" not in scene:
         raise ValueError(f"visual is not in {scene}")
     if "audio" not in scene:
@@ -98,19 +105,52 @@ if __name__ == "__main__":
                 "id": "script_001",
                 "title": "Night Reader",
                 "duration_seconds": 30,
-                "scenes": []
+                "scenes": [
+                    {"start_time": 0, "end_time": 5, "beat": "positioning",
+                    "visual": "A student studying at night",
+                    "audio": "Mosquito buzzing"},
+                    {"start_time": 7, "end_time": 12, "beat": "positioning",
+                    "visual": "A student studying at night",
+                    "audio": "Mosquito buzzing"},
+                    {"start_time": 12, "end_time": 30, "beat": "positioning",
+                    "visual": "A student studying at night",
+                    "audio": "Mosquito buzzing"},
+                    
+                ]
             },
             {
                 "id": "script_002",
                 "title": "Market Till Night",
                 "duration_seconds": 30,
-                "scenes": []
+                "scenes": [
+                    {"start_time": 0, "end_time": 5, "beat": "positioning",
+                    "visual": "A student studying at night",
+                    "audio": "Mosquito buzzing"},
+                    {"start_time": 7, "end_time": 12, "beat": "positioning",
+                    "visual": "A student studying at night",
+                    "audio": "Mosquito buzzing"},
+                    {"start_time": 12, "end_time": 30, "beat": "positioning",
+                    "visual": "A student studying at night",
+                    "audio": "Mosquito buzzing"},
+                    
+                ]
             },
             {
                 "id": "script_003",
                 "title": "Family Night Shield",
                 "duration_seconds": 30,
-                "scenes": []
+                "scenes": [
+                    {"start_time": 0, "end_time": 5, "beat": "positioning",
+                    "visual": "A student studying at night",
+                    "audio": "Mosquito buzzing"},
+                    {"start_time": 7, "end_time": 12, "beat": "positioning",
+                    "visual": "A student studying at night",
+                    "audio": "Mosquito buzzing"},
+                    {"start_time": 12, "end_time": 30, "beat": "positioning",
+                    "visual": "A student studying at night",
+                    "audio": "Mosquito buzzing"},
+                    
+                ]
             }
         ]
     }
